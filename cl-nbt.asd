@@ -5,7 +5,9 @@
   :depends-on ("nibbles" "babel")
   :components ((:module "src"
                 :components
-                ((:file "main"))))
+                ((:file "package")
+                 (:file "write" :depends-on ("package"))
+                 (:file "read" :depends-on ("package")))))
   :description "this library provides simple ways to create Minecraft Bedrock NBT files"
   :in-order-to ((test-op (test-op "cl-nbt/tests"))))
 
