@@ -52,7 +52,7 @@
     (ok (equalp *compound-list-test-expected*
                 (tag->vector (tag-compound "" (list (tag-list "compound-list"
                                                               (list :compound (list (tag-byte "byte" 1))
-                                                                    (list (tag-integer "integer" 1)))))))))))
+                                                                              (list (tag-integer "integer" 1)))))))))))
 ;
 (deftest parse-nbt
   (testing "number-tags-test"
@@ -68,17 +68,17 @@
   (testing "list-tsg-test"
            (ok (equalp (flexi-streams:with-input-from-sequence (in *list-test-expected*)
                                                                (parse-tags in))
-                       '(tag-compound "" (list (tag-list "byte-list" '(:byte 1 2 3)))))))
+                       '(tag-compound "" (list (tag-list "byte-list" (list :byte 1 2 3)))))))
   (testing "list-list-test"
            (ok (equalp
                 (flexi-streams:with-input-from-sequence (in *list-list-test-expected*)
                                                         (parse-tags in))
-                '(tag-compound "" (list (tag-list "list-list" '(:list (:byte 1 2 3)
-                                                                      (:byte 4 5 6))))))))
+                '(tag-compound "" (list (tag-list "list-list" (list :list (list :byte 1 2 3)
+                                                                          (list :byte 4 5 6))))))))
   (testing "void-list-test"
            (ok (equalp (flexi-streams:with-input-from-sequence (in *void-list-test-expected*)
                                                         (parse-tags in))
-                '(tag-compound "" (list (tag-list "void-list" '(:end-of-compound)))))))
+                '(tag-compound "" (list (tag-list "void-list" (list :end-of-compound)))))))
   (testing "compound-list-test"
            (ok (equalp (flexi-streams:with-input-from-sequence (in *compound-list-test-expected*)
                                                         (parse-tags in))
