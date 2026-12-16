@@ -20,20 +20,20 @@ please edit "output-file-path"
 #### simple list
 ~~~lisp
 (cl-nbt:serialize-tags "output-file-path"
-                       (tag-compound "" (list (tag-list "byte-list" '(byte 1 2 3)))))
+                       (tag-compound "" (list (tag-list "byte-list" (list :byte 1 2 3)))))
 ~~~
 
 #### list in list
 ~~~lisp
 (cl-nbt:serialize-tags "output-file-path"
-                       (tag-compound "" (list (tag-list "list-list" '(list (byte 1 2 3) 
-                                                                           (byte 4 5 6))))))
+                       (tag-compound "" (list (tag-list "list-list" (list :list (list :byte 1 2 3)
+                                                                                (list :byte 4 5 6))))))
 ~~~
 
 #### empty list
 ~~~lisp
 (cl-nbt:serialize-tags "output-file-path"
-                       (tag-compound "" (list (tag-list "void-list" '(byte)))))
+                       (tag-compound "" (list (tag-list "void-list" (list :byte)))))
 ~~~
 or
 ~~~lisp
@@ -44,7 +44,7 @@ or
 ~~~lisp
 (cl-nbt:serialize-tags "output-file-path"
                        (tag-compound "" (list (tag-list "compound-list"
-                                                        (list 'compound (list (tag-byte "byte" 1))
+                                                        (list :compound (list (tag-byte "byte" 1))
                                                                         (list (tag-integer "integer" 1)))))))
 ~~~
 ### parse bedrock nbt
