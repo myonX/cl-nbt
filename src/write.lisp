@@ -31,14 +31,15 @@
           (funcall thunk))
   (nbt-write-byte 0))
 
-(defun nbt-write-list (list)
-  (if (cdr list)
-      (nbt-write-byte (cdr (assoc (concatenate-symbol 'tag- (car list)) *tag-type-number-alist*)))
-      (nbt-write-byte 0))
-  (nbt-write-integer (length (cdr list)))
-  (let ((write-operator (concatenate-symbol 'nbt-write- (car list))) (rest-list (cdr list)))
-       (mapc (lambda (x) (funcall write-operator x)) rest-list)
-       ))
+(let ((key->n '((:compound . 10) (:list . 9) (:string . 8) (:byte . 1) (:short . 2) (:integer . 3) (:long . 4) (:float . 5) (:double . 6))))
+  (defun nbt-write-list (list)
+    (if (cdr list)
+        (nbt-write-byte (cdr (assoc (car list) key->n)));ここを変更
+        (nbt-write-byte 0))
+    (nbt-write-integer (length (cdr list)))
+    (let ((write-operator (concatenate-symbol 'nbt-write- (car list))) (rest-list (cdr list)))
+      (mapc (lambda (x) (funcall write-operator x)) rest-list)
+      )))
 
 (defun write-tag-helper (&key tag-type tag-name-string)
   (nbt-write-byte (cdr (assoc tag-type *tag-type-number-alist*)))
